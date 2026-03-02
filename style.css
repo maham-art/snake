@@ -1,0 +1,122 @@
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #e95c49;
+}
+
+.board {
+  width: 600px;
+  height: 600px;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  border: 5px solid #5b0303;
+  position: relative;
+}
+
+/* Squares */
+.board div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Checker pattern */
+.board div:nth-child(odd) {
+  background: #910000;
+}
+
+.board div:nth-child(even) {
+  background: #f3f666;
+}
+
+/* ---------------- SNAKES ---------------- */
+
+.snake {
+  position: absolute;
+  background: rgb(95, 15, 15);
+  border-radius: 50px;
+}
+
+.snake1 {
+  width: 250px;
+  height: 25px;
+  top: 120px;
+  left: 150px;
+  transform: rotate(30deg);
+}
+
+.snake2 {
+  width: 200px;
+  height: 25px;
+  top: 350px;
+  left: 60px;
+  transform: rotate(-35deg);
+}
+.snake3 {
+  width: 300px;
+  height: 25px;
+  top: 260px;
+  left: 110px;
+  transform: rotate(65deg);
+}
+
+/* Snake Head */
+.snake::after {
+  content: "";
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  background: darkgreen;
+  border-radius: 50%;
+  right: -10px;
+  top: -5px;
+}
+
+/* ---------------- LADDERS ---------------- */
+
+.ladder {
+  position: absolute;
+  width: 12px;
+  background: #2e86c1;
+}
+
+.ladder1 {
+  height: 200px;
+  top: 250px;
+  left: 420px;
+  transform: rotate(35deg);
+}
+
+.ladder2 {
+  height: 180px;
+  top: 420px;
+  left: 200px;
+  transform: rotate(-30deg);
+}
+.ladder3 {
+  height: 220px;
+  top: 350px;
+  left: 300px;
+  transform: rotate(-45deg);
+}
+
+/* Ladder steps */
+.ladder::before {
+  content: "";
+  position: absolute;
+  width: 50px;
+  height: 6px;
+  background: #571000;
+  left: -20px;
+  top: 30px;
+  box-shadow:
+    0 30px #500606,
+    0 60px #490000,
+    0 90px #610303,
+    0 120px #561008;
+}
